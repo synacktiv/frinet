@@ -544,6 +544,8 @@ class MemoryWidget(FrinetWidget):
         self._content_key = None
         self._colors = None
         self.selection_model = SelectionModel()
+        # jump to the bytes the instruction at the cursor writes, else reads
+        self.follow_accesses = True
 
         self._addr_painter = AddressPainter()
         self._hex_painter = GridPainter(
@@ -657,7 +659,30 @@ class MemoryWidget(FrinetWidget):
 
         self.add_action(menu, "Go to address...", self._prompt_goto_address)
         self.add_action(menu, "Search...", self._prompt_search)
+        menu.addSeparator()
+        follow = self.add_action(menu, "Follow memory accesses", self._toggle_follow)
+        follow.setCheckable(True)
+        follow.setChecked(self.follow_accesses)
         return menu
+
+    def _toggle_follow(self) -> None:
+        self.follow_accesses = not self.follow_accesses
+        if self.follow_accesses:
+            self.on_time_update()
+
+    def follow_current_access(self) -> bool:
+        """Shows the bytes the instruction at the cursor writes, else reads"""
+        mem = self.session.mem
+        accesses = [*mem.writes(0, MAX_ADDR), *mem.reads(0, MAX_ADDR)]
+        if not accesses:
+            return False
+        access = accesses[0]
+        self.selection_model.anchor = access.addr
+        self.selection_model.current = access.addr + max(1, access.size) - 1
+        # two lines of context above the line of the access
+        line = access.addr - access.addr % self.num_bytes_per_line
+        self._set_base_addr(line - 2 * self.num_bytes_per_line)
+        return True
 
     def _add_selection_actions(self, menu: QMenu, addr_min: int, addr_max: int) -> None:
         """Copy and search the selected bytes"""
@@ -825,6 +850,8 @@ class MemoryWidget(FrinetWidget):
         self.update()
 
     def on_time_update(self) -> None:
+        if self.follow_accesses:
+            self.follow_current_access()
         self.update()
 
     def on_palette_change(self) -> None:
