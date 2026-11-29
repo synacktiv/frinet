@@ -19,6 +19,7 @@ import ida_funcs
 import ida_idp
 from frinet import Calltree, Span
 
+from .names import short_name, untraced_call_name
 from .program_info import build_calltree
 from .session import Session
 from .utils import format_address
@@ -178,7 +179,11 @@ class CalltreeModel(QAbstractTableModel):
                 return format_address(entrypoint)
             offset = entrypoint - module.start
             return module.name if offset == 0 else f"{module.name}+{offset:#x}"
-        return ida_funcs.get_func_name(ea) or format_address(entrypoint)
+        # a span starting right after a call: the call went into untraced code
+        api = untraced_call_name(ea)
+        if api is not None:
+            return f"→ {api}"
+        return short_name(ea) or format_address(entrypoint)
 
     def _kind(self, entrypoint: int) -> int:
         if entrypoint not in self._kinds:
@@ -187,7 +192,7 @@ class CalltreeModel(QAbstractTableModel):
 
     def _resolve_kind(self, entrypoint: int) -> int:
         ea = self.session.to_idb_addr(entrypoint)
-        if ea is None:
+        if ea is None or untraced_call_name(ea) is not None:
             return EXTERNAL
         func = ida_funcs.get_func(ea)
         if func is not None and func.flags & ida_funcs.FUNC_THUNK:
