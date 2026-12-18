@@ -756,7 +756,7 @@ class UIHooks(ida_kernwin.UI_Hooks):
         if self.plugin.session is None:
             return
 
-        if ida_kernwin.get_widget_type(widget) == ida_kernwin.BWN_DISASMS:
+        if ida_kernwin.get_widget_type(widget) in [ida_kernwin.BWN_DISASMS, ida_kernwin.BWN_PSEUDOCODE]:
             # each action is inserted right after "Rename", so in reverse order
             for action in reversed(self.plugin.exec_actions):
                 action.attach_to_popup(widget, popup, "Rename")
