@@ -78,6 +78,8 @@ impl StorageBackend for FileStorage {
     }
 
     fn truncate(&mut self, size: usize) {
+        // Close the mmap before truncate (required on Windows)
+        self.mmap = None;
         self.file.set_len(size as _).unwrap();
     }
 }
