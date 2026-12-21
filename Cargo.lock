@@ -370,7 +370,7 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "frinet-cli"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "clap",
  "env_logger",
@@ -383,7 +383,7 @@ dependencies = [
 
 [[package]]
 name = "frinet-db"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "arbitrary",
  "criterion",
@@ -412,7 +412,7 @@ dependencies = [
 
 [[package]]
 name = "frinet-index"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "fast_hilbert",
  "frinet-db",
@@ -425,7 +425,7 @@ dependencies = [
 
 [[package]]
 name = "frinet-python"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "frinet-db",
  "frinet-index",
@@ -435,7 +435,7 @@ dependencies = [
 
 [[package]]
 name = "frinet-regex"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "regex-syntax",
  "rustc-hash",

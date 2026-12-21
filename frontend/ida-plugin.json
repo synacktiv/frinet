@@ -4,12 +4,12 @@
     "plugin": {
         "name": "Frinet",
         "entryPoint": "plugin.py",
-        "version": "2.1.0",
+        "version": "2.1.1",
         "description": "Explore Frida execution traces in IDA: timeline, registers, memory, call tree and search across large traces.",
         "license": "MIT",
         "idaVersions": ">=9.0",
         "requiresPython": ">=3.11",
-        "pythonDependencies": ["frinet>=2.1.0,<3"],
+        "pythonDependencies": ["frinet==2.1.1"],
         "categories": [
             "debugging-and-tracing",
             "vulnerability-research-and-exploit-development"

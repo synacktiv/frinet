@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "frinet"
-version = "2.1.0"
+version = "2.1.1"
 description = "Query Frinet trace databases"
 readme = "README.md"
 license = "MIT"
